@@ -76,9 +76,9 @@
 
     // Color mapping based on type
     const getSensorColor = (key) => {
-        if (key === "heater_bed") return "#00ffff"; // Electric Blue for Bed
-        if (key.startsWith("extruder")) return "#ffaa00"; // Orange for Extruder
-        return "#00ff00"; // Green for Sensors/Fans
+        if (key === "heater_bed") return "var(--sensor-bed, #00ffff)"; // Electric Blue for Bed
+        if (key.startsWith("extruder")) return "var(--sensor-extruder, #ffaa00)"; // Orange for Extruder
+        return "var(--sensor-monitor, #00ff00)"; // Green for Sensors/Fans
     };
 
     // Graph Dimensions
@@ -261,14 +261,14 @@
                         y1={height - (t / maxTemp) * height}
                         x2={width}
                         y2={height - (t / maxTemp) * height}
-                        stroke="#1a1a1a"
+                        stroke="var(--chart-grid, #1a1a1a)"
                         stroke-width="1"
                     />
                     <!-- Axis Label -->
                     <text
                         x="5"
                         y={height - (t / maxTemp) * height - 2}
-                        fill="#444"
+                        fill="var(--chart-label, #444)"
                         font-family="monospace"
                         font-size="8">{t}</text
                     >

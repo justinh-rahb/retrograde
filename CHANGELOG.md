@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+- Runtime theme picker in Settings → Interface with immediate previews, per-printer persistence, Moonraker sync and settings import/export. Retro and Flight remain available; `APP_THEME` now supplies the fallback when no theme preference is saved.
+- Evangelion Original: amber command panels, condensed headings, oversized remaining-time estimates and segmented speed/flow meters.
+- Evangelion Modern: matte charcoal surfaces, quiet typography, lilac selections and muted telemetry colours.
+- Shared theme colours for temperature sensors, chart grids and gauge warning zones. Heading-font overrides and per-camera scanlines continue to work independently.
+
 ## [2.1.0] - 2026-10-31
 
 ### Added

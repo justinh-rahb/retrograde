@@ -222,7 +222,7 @@
                     <span class="info-label">ELAPSED:</span>
                     <span class="info-value">{formatDuration(estimate.elapsed)}</span>
                 </div>
-                <div class="progress-row"><span class="info-label">REMAINING:</span><span class="info-value" title={estimate.source}>{estimate.remaining === null ? '—' : '~' + formatDuration(estimate.remaining)}</span></div>
+                <div class="progress-row remaining-row"><span class="info-label">REMAINING:</span><span class="info-value" title={estimate.source}>{estimate.remaining === null ? '—' : '~' + formatDuration(estimate.remaining)}</span></div>
                 <div class="progress-row"><span class="info-label">FINISHES:</span><span class="info-value">{isPaused ? 'Paused' : estimate.completion ? '~' + new Date(estimate.completion).toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'}) : '—'}</span></div>
                 <div class="estimate-source">{estimate.source}</div>
                 {#if totalLayers > 0}

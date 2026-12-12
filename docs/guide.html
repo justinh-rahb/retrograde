@@ -61,7 +61,7 @@ python3 -m http.server 8080</code></pre>
       <h3>Cameras</h3>
       <p>Configure camera URLs and stream types under <strong>Settings → Cameras</strong>. Choose MJPEG, WebRTC or an HTML page (iframe). Add from Moonraker imports supported webcam definitions without replacing existing preferences. Relative iframe URLs such as <code>/helixscreen/screen</code> resolve against the printer’s web host. Rotation, flips, aspect ratio and optional scanlines are supported. Camera playback stops when its panel is collapsed, off-screen or in a hidden tab.</p>
       <h3>Settings and backups</h3>
-      <p>Use <strong>Settings → General</strong> to export the selected printer's configuration or all host profiles. Import a settings export to restore it. <strong>Settings → Interface</strong> includes heading-font selection and display options.</p>
+      <p>Use <strong>Settings → General</strong> to export the selected printer's configuration or all host profiles. Import a settings export to restore it. <strong>Settings → Interface</strong> includes a live theme picker, heading-font selection and display options. Choose Retro, Flight, Evangelion Original or Evangelion Modern. Themes are saved separately for each printer and synced through Moonraker. Changing themes keeps the current connection, telemetry and camera preferences.</p>
       <p>Features added on <code>dev</code> may not be in the latest published release. Check the <a href="https://github.com/justinh-rahb/retrograde/releases">release notes</a> for your installed version.</p>
     </section>
     <section id="updates">
@@ -77,7 +77,7 @@ python3 -m http.server 8080</code></pre>
 cd retrograde
 npm ci
 npm run build</code></pre>
-      <p>Serve <code>dist/</code> with your web server. Flight v2 is the default theme; use <code>APP_THEME=retro npm run build</code> for the original theme.</p>
+      <p>Serve <code>dist/</code> with your web server. Flight v2 is the default theme. <code>APP_THEME</code> sets the fallback for printers without a saved selection: <code>retro</code>, <code>flight</code>, <code>eva-original</code> or <code>eva-modern</code>. For example, <code>APP_THEME=eva-original npm run build</code>. A saved selection under Settings → Interface takes precedence.</p>
       <h3>Local development</h3>
       <p>After <code>npm ci</code>, start the development server instead of building static files:</p>
       <pre><code>npm run dev</code></pre>

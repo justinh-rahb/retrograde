@@ -295,3 +295,27 @@ test('iframe camera configuration survives workspace import and remains isolated
     assert.equal(get(config.configStore).cameras.some(c=>c.id===camera.id),false);
     config.switchHost(first);assert.deepEqual(get(config.configStore).cameras,[camera]);config.removeHost(other);
 });
+
+test('runtime themes stay isolated per host and survive single-host and workspace exports', () => {
+    const initial = get(config.workspaceStore).activeHostId;
+    config.configStore.update(c => ({...c,appearance:{theme:'eva-original',headingFont:'mono'}}));
+    const second = config.addHost('Theme B',{ip:'theme-b',port:'7125',autoConnect:false});
+    assert.equal(get(config.configStore).appearance?.theme,undefined);
+    config.configStore.update(c => ({...c,appearance:{theme:'eva-modern'}}));
+    config.switchHost(initial);
+    assert.deepEqual(get(config.configStore).appearance,{theme:'eva-original',headingFont:'mono'});
+    const single = config.exportConfig();
+    assert.equal(config.importConfig(single).success,true);
+    const workspace = config.exportWorkspace();
+    config.configStore.update(c => ({...c,appearance:{theme:'retro'}}));
+    assert.equal(config.importConfig(workspace).success,true);
+    assert.equal(get(config.configStore).appearance.theme,'eva-original');
+    config.switchHost(second);
+    assert.equal(get(config.configStore).appearance.theme,'eva-modern');
+    const before = config.exportWorkspace();
+    const invalid = JSON.parse(workspace);
+    invalid.hosts[0].config.appearance = {theme:'invalid'};
+    assert.equal(config.importConfig(JSON.stringify(invalid)).success,false);
+    assert.equal(config.exportWorkspace(),before);
+    config.switchHost(initial);
+});
