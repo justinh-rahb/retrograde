@@ -8,6 +8,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
+- Evangelion vector instrumentation: seven-segment time/temperature/position readouts, calibrated segmented meters, heater-target markers, bilingual panel legends and camera corner brackets.
 - Runtime theme picker in Settings → Interface with immediate previews, per-printer persistence, Moonraker sync and settings import/export. Retro and Flight remain available; `APP_THEME` now supplies the fallback when no theme preference is saved.
 - Evangelion Original: amber command panels, condensed headings, oversized remaining-time estimates and segmented speed/flow meters.
 - Evangelion Modern: matte charcoal surfaces, quiet typography, lilac selections and muted telemetry colours.

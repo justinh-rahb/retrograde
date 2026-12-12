@@ -1,4 +1,5 @@
 <script>
+    import { PANEL_LEGENDS } from '../../instruments.js';
     import { configStore } from '../../../stores/configStore.js';
     import { machineState } from '../../../stores/machineStore.js';
     export let title = "MODULE";
@@ -15,7 +16,8 @@
 
 <div class="module" class:collapsed>
     <button class="module-header" aria-expanded={!collapsed} aria-controls={'panel-content-' + encodeURIComponent(key)} on:click={toggle}>
-        <span class="disclosure" aria-hidden="true">{collapsed ? '▸' : '▾'}</span> {title}
+        <span class="disclosure" aria-hidden="true">{collapsed ? '▸' : '▾'}</span> <span class="module-title-text">{title}</span>
+        {#if PANEL_LEGENDS[title]}<span class="instrument-legend" aria-hidden="true">{PANEL_LEGENDS[title]}</span>{/if}
     </button>
     <div id={'panel-content-' + encodeURIComponent(key)} hidden={collapsed} inert={requiresReady && !$machineState.isReady}>
         <slot></slot>
@@ -23,6 +25,7 @@
 </div>
 
 <style>
+    .instrument-legend { display:none; }
     .module {
         background: var(--bg-module);
         border: 4px solid #333;

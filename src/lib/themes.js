@@ -8,3 +8,5 @@ export const THEMES = [
 export const isTheme = id => THEMES.some(theme => theme.id === id);
 export const DEFAULT_THEME = typeof __APP_THEME__ !== 'undefined' && isTheme(__APP_THEME__) ? __APP_THEME__ : 'flight';
 export const resolveTheme = appearance => isTheme(appearance?.theme) ? appearance.theme : DEFAULT_THEME;
+
+export const usesInstruments = appearance => resolveTheme(appearance).startsWith('eva-');

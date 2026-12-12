@@ -1,4 +1,7 @@
 <script>
+    import InstrumentDigits from '../ui/InstrumentDigits.svelte';
+    import InstrumentScale from '../ui/InstrumentScale.svelte';
+    import { usesInstruments } from '../../themes.js';
     import { isSystemTemperature } from '../../temperatures.js';
     import RetroSlider from "../ui/RetroSlider.svelte";
     import PanelModule from "../ui/PanelModule.svelte";
@@ -177,7 +180,7 @@
                         <div class="readout-group">
                             <span class="val-label">CURRENT</span>
                             <div class="temp-current">
-                                {temps[key].current.toFixed(1)}°C
+                                {#if usesInstruments($configStore.appearance)}<InstrumentDigits value={temps[key].current.toFixed(1)}/><span class="instrument-unit">°C</span>{:else}{temps[key].current.toFixed(1)}°C{/if}
                             </div>
                         </div>
 
@@ -210,6 +213,9 @@
                             </div>
                         {/if}
                     </div>
+                    {#if usesInstruments($configStore.appearance) && Number.isFinite($machineState.configured[key]?.max_temp)}
+                        <div class="thermal-scale"><InstrumentScale value={temps[key].current} max={$machineState.configured[key].max_temp} target={temps[key].target} thermal/></div>
+                    {/if}
                     {#if isSettable(key)}<RetroSlider label={temps[key].label + ' target'} caption="TARGET" unit="°C" min={0} max={$machineState.configured[key]?.max_temp || 350} baseline={0} value={temps[key].target} on:change={e => setTemp(key,e.detail.value)} />{/if}
                 </div>
             {/if}

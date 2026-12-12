@@ -132,25 +132,78 @@
   :root[data-theme^=eva-] .control-button { padding:12px; font-size:16px; }
 }
 
-:root[data-theme=eva-original] .remaining-row { order:-1; align-items:flex-end; border-bottom:1px solid var(--border-color); padding:4px 0 16px; margin-bottom:6px; gap:12px; }
-:root[data-theme=eva-original] .remaining-row .info-label { color:var(--retro-orange); font-size:15px; }
-:root[data-theme=eva-original] .remaining-row .info-value { font:600 clamp(40px,4.4vw,74px)/1 'Barlow Condensed','Arial Narrow',Impact,sans-serif; font-variant-numeric:tabular-nums; color:var(--retro-orange); letter-spacing:1px; white-space:nowrap; }
-:root[data-theme=eva-original] .gauge-svg { display:none; }
-:root[data-theme=eva-original] .instrument-meter { display:block; height:36px; align-self:stretch; margin:10px 0 8px; background:var(--gauge-track); position:relative; }
-:root[data-theme=eva-original] .instrument-meter::after { content:''; position:absolute; inset:0; background:repeating-linear-gradient(90deg,transparent 0 calc(5% - 3px),var(--theme-surface) calc(5% - 3px) 5%); }
-:root[data-theme=eva-original] .instrument-meter-fill { height:100%; background:var(--retro-green); }
-:root[data-theme=eva-original] .meter-warning { background:var(--retro-orange); }
-:root[data-theme=eva-original] .meter-danger { background:var(--retro-red); }
-:root[data-theme=eva-original] .gauge-readout { align-self:stretch; justify-content:flex-start; }
-:root[data-theme=eva-modern] .remaining-row .info-value { font-size:23px; letter-spacing:-1px; color:var(--theme-text); }
-@media(max-width:650px) { :root[data-theme=eva-original] .remaining-row .info-value { font-size:46px; } :root[data-theme=eva-original] .remaining-row .info-label { font-size:13px; } }
-
+/* Graphic instruments share the same data in Original and Modern. */
+:root[data-theme^=eva-] .gauge-svg { display:none; }
+:root[data-theme^=eva-] .instrument-meter { display:block; width:100%; margin:8px 0; }
+:root[data-theme^=eva-] .gauge-readout { align-self:stretch; justify-content:flex-start; gap:8px; }
+:root[data-theme^=eva-] .readout-value { font-size:42px; line-height:1.2; }
+:root[data-theme^=eva-] .readout-unit { align-self:flex-end; padding-bottom:4px; }
+:root[data-theme^=eva-] .remaining-row { order:-1; flex-wrap:wrap; align-items:center; border-bottom:1px solid var(--border-color); padding:8px 0 18px; margin-bottom:8px; gap:12px; }
+:root[data-theme^=eva-] .remaining-row .info-label { color:var(--retro-orange); font-size:15px; }
+:root[data-theme^=eva-] .remaining-row .info-value { display:flex; align-items:center; gap:10px; margin-left:auto; min-width:0; max-width:100%; font-size:clamp(40px,4.4vw,76px); line-height:1; color:var(--retro-orange); }
+:root[data-theme^=eva-] .estimate-prefix { font:24px var(--numeric-font); color:var(--theme-muted); }
+:root[data-theme^=eva-] .instrument-unit { display:inline-block; font:14px var(--numeric-font); margin-left:8px; color:var(--theme-muted); vertical-align:bottom; }
+:root[data-theme^=eva-] .temp-current { display:flex; align-items:flex-end; font-size:48px; min-width:0; }
+:root[data-theme^=eva-] .thermal-scale { margin-top:10px; }
+:root[data-theme^=eva-] .instrument-legend { display:block; margin-left:auto; white-space:nowrap; font:18px/1.1 'Yu Mincho','Hiragino Mincho ProN',serif; letter-spacing:2px; }
+:root[data-theme^=eva-] .module-header::after { margin-left:10px; width:26px; }
+:root[data-theme^=eva-] .module-title-text { min-width:0; }
+:root[data-theme^=eva-] .axis-value { font-size:40px; width:100%; display:flex; justify-content:center; }
+:root[data-theme^=eva-] .led-display { background:var(--theme-surface); border:1px solid var(--border-color); box-shadow:none; }
+:root[data-theme^=eva-] .axis { min-width:0; }
+:root[data-theme^=eva-] .axis-label { text-align:left; border-bottom:1px solid var(--border-color); padding-bottom:8px; margin-bottom:12px; }
+:root[data-theme^=eva-] .status-row { position:relative; padding:18px; border:1px solid var(--retro-green-dim); border-left:6px solid var(--retro-green); gap:20px; }
+:root[data-theme^=eva-] .status-text { font-size:clamp(28px,4vw,56px); text-align:right; line-height:1; overflow-wrap:anywhere; }
+:root[data-theme^=eva-] .status-row[data-machine-status=error],:root[data-theme^=eva-] .status-row[data-machine-status=shutdown] { border-color:var(--retro-red); }
+:root[data-theme^=eva-] .status-row[data-machine-status=error] .status-text,:root[data-theme^=eva-] .status-row[data-machine-status=shutdown] .status-text { color:var(--retro-red); }
 :root[data-theme^=eva-] .theme-option { color:var(--theme-text); }
-@media(max-width:380px) { :root[data-theme=eva-original] .remaining-row { flex-wrap:wrap; } :root[data-theme=eva-original] .remaining-row .info-value { font-size:38px; margin-left:auto; } }
-
 :root[data-theme^=eva-] .confirm-actions { border-color:var(--border-color); background:var(--theme-surface); }
 :root[data-theme^=eva-] .confirm-actions .cancel-btn { background:var(--theme-control); border:1px solid var(--border-light); color:var(--theme-text); box-shadow:none; }
 :root[data-theme^=eva-] .confirm-actions .confirm-btn { background:var(--theme-control); border:1px solid var(--retro-orange); color:var(--retro-orange); box-shadow:none; }
 :root[data-theme^=eva-] button { font-family:var(--theme-heading); }
 :root[data-theme^=eva-] .confirm-body { color:var(--theme-text); font-family:inherit; }
-@media(max-width:650px) { :root[data-theme^=eva-] .distance-select { flex-wrap:wrap; } }
+
+/* Original: outlined plates, mitred corners and warm segmented displays. */
+:root[data-theme=eva-original] .module { border:1px solid var(--border-color); border-top:1px solid var(--retro-orange); }
+:root[data-theme=eva-original] .module::before { content:''; position:absolute; top:-1px; right:-1px; width:22px; height:22px; border-top:3px solid var(--retro-orange); border-right:3px solid var(--retro-orange); pointer-events:none; }
+:root[data-theme=eva-original] .module-header { margin:-16px -16px 18px; padding:10px 14px; width:calc(100% + 32px); border-bottom:1px solid var(--border-color); border-left:0; color:var(--retro-orange); background:var(--theme-surface); font-size:18px; letter-spacing:1px; }
+:root[data-theme=eva-original] .module-header::after { background:repeating-linear-gradient(125deg,transparent 0 4px,var(--retro-orange) 4px 7px); }
+:root[data-theme=eva-original] .remaining-row { border:1px solid var(--retro-orange-dim); border-top:5px solid var(--retro-orange); padding:12px 10px 16px; margin-bottom:12px; }
+:root[data-theme=eva-original] .remaining-row .info-label { flex-basis:100%; letter-spacing:2px; }
+:root[data-theme=eva-original] .remaining-row .info-value { color:#ff6845; font-size:clamp(48px,5.7vw,100px); margin-left:0; }
+:root[data-theme=eva-original] .remaining-row .instrument-digits svg { transform:skewX(-4deg); transform-origin:center; }
+:root[data-theme=eva-original] .gauge-container { border:1px solid var(--border-color); border-top:3px solid var(--retro-orange); }
+:root[data-theme=eva-original] .readout-value { color:var(--retro-green); }
+:root[data-theme=eva-original] .temp-item { position:relative; }
+:root[data-theme=eva-original] .temp-header { border-bottom:1px solid var(--border-color); padding-bottom:8px; }
+:root[data-theme=eva-original] .temp-label { font-family:var(--theme-heading); font-size:16px; letter-spacing:2px; }
+:root[data-theme=eva-original] .status-text { font-family:var(--theme-heading); font-weight:800; letter-spacing:1px; }
+:root[data-theme=eva-original] .led-display { background-image:linear-gradient(var(--border-color) 1px,transparent 1px),linear-gradient(90deg,var(--border-color) 1px,transparent 1px); background-size:24px 24px; background-blend-mode:soft-light; }
+:root[data-theme=eva-original] .control-button { clip-path:polygon(0 0,calc(100% - 7px) 0,100% 7px,100% 100%,7px 100%,0 calc(100% - 7px)); }
+:root[data-theme=eva-original] .aspect-ratio-box::after { content:''; position:absolute; inset:12px; pointer-events:none; z-index:2; background:linear-gradient(var(--retro-orange),var(--retro-orange)) left top/24px 2px no-repeat,linear-gradient(var(--retro-orange),var(--retro-orange)) left top/2px 24px no-repeat,linear-gradient(var(--retro-orange),var(--retro-orange)) right bottom/24px 2px no-repeat,linear-gradient(var(--retro-orange),var(--retro-orange)) right bottom/2px 24px no-repeat; opacity:.8; }
+
+/* Modern keeps the same instrument geometry with lower visual gain. */
+:root[data-theme=eva-modern] .remaining-row { padding:12px 0 22px; }
+:root[data-theme=eva-modern] .remaining-row .info-label { flex-basis:100%; color:var(--theme-muted); font-size:11px; }
+:root[data-theme=eva-modern] .remaining-row .info-value { margin:0; color:#e79b78; font-size:clamp(42px,5vw,84px); }
+:root[data-theme=eva-modern] .instrument-legend { color:var(--theme-muted); font-size:16px; opacity:.75; }
+:root[data-theme=eva-modern] .module-header::after { width:22px; height:5px; background:repeating-linear-gradient(90deg,var(--theme-selected) 0 3px,transparent 3px 6px); }
+:root[data-theme=eva-modern] .temp-current { font-size:42px; }
+:root[data-theme=eva-modern] .status-text { font-size:clamp(26px,3vw,42px); font-weight:500; letter-spacing:0; }
+:root[data-theme=eva-modern] .status-row { border-width:0 0 0 3px; }
+:root[data-theme=eva-modern] .gauge-container { border-top:1px solid var(--border-color); }
+:root[data-theme=eva-modern] .readout-value { font-size:36px; }
+:root[data-theme=eva-modern] .thermal-scale { opacity:.8; }
+
+@media(max-width:650px) {
+  :root[data-theme^=eva-] .distance-select { flex-wrap:wrap; }
+  :root[data-theme^=eva-] .remaining-row .info-value { font-size:clamp(32px,10vw,60px); }
+  :root[data-theme^=eva-] .instrument-legend { font-size:14px; letter-spacing:0; }
+  :root[data-theme^=eva-] .module-header::after { display:none; }
+  :root[data-theme^=eva-] .axis-value { font-size:28px; }
+  :root[data-theme^=eva-] .temp-current { font-size:36px; }
+  :root[data-theme^=eva-] .readout-value { font-size:32px; }
+  :root[data-theme^=eva-] .status-row { padding:12px; gap:10px; }
+  :root[data-theme^=eva-] .status-text { font-size:27px; }
+  :root[data-theme=eva-original] .module-header { margin:-12px -12px 16px; width:calc(100% + 24px); }
+}

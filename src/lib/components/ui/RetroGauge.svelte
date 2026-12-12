@@ -1,4 +1,8 @@
 <script>
+    import InstrumentDigits from './InstrumentDigits.svelte';
+    import InstrumentScale from './InstrumentScale.svelte';
+    import { configStore } from '../../../stores/configStore.js';
+    import { usesInstruments } from '../../themes.js';
     import { animate } from 'motion';
 
     const { value = 0, max = 100, redline = 80, label = "GAUGE", unit = "", hideGraphics = false } = $props();
@@ -183,13 +187,12 @@
     {/if}
 
     {#if !hideGraphics}
-        <div class="instrument-meter" aria-hidden="true">
-            <div class="instrument-meter-fill" class:meter-warning={isOrangeZone} class:meter-danger={isRedZone}
-                style={'width:' + Math.min(100,Math.max(0,max > 0 ? value / max * 100 : 0)) + '%'}></div>
-        </div>
+        {#if usesInstruments($configStore.appearance)}
+            <div class="instrument-meter"><InstrumentScale {value} {max} {redline} critical={max * .9}/></div>
+        {/if}
     {/if}
     <div class="gauge-readout" class:numbers-only={hideGraphics}>
-        <span class="readout-value">{displayValue}</span>
+        <span class="readout-value">{#if usesInstruments($configStore.appearance)}<InstrumentDigits value={displayValue}/>{:else}{displayValue}{/if}</span>
         {#if unit}
             <span class="readout-unit">{unit}</span>
         {/if}
