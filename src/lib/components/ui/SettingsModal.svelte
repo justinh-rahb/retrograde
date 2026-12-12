@@ -4,6 +4,7 @@
     import { importMoonrakerCameras, cameraStreamType } from '../../cameras.js';
     import { SETTINGS_TABS } from "../../navigation.js";
     import { HEADING_FONTS } from "../../fonts.js";
+    import { THEMES, DEFAULT_THEME, resolveTheme } from "../../themes.js";
     import { dialog } from "../../dialog.js";
         import {
         configStore,
@@ -478,6 +479,25 @@
                 {/if}
 
                 {#if currentTab === "Interface"}
+                    <div class="section-title">THEME</div>
+                    <div class="theme-picker" role="group" aria-label="Interface theme">
+                        {#each THEMES as theme}
+                            <button type="button" class="theme-option" class:selected={resolveTheme($configStore.appearance) === theme.id}
+                                data-theme-option={theme.id} aria-pressed={resolveTheme($configStore.appearance) === theme.id}
+                                aria-label={theme.name + ' · ' + theme.subtitle}
+                                on:click={() => configStore.update(config => ({...config,appearance:{...config.appearance,theme:theme.id}}))}>
+                                <span class="theme-sample" style={'--sample-accent:' + theme.colors[0] + ';--sample-signal:' + theme.colors[1]} aria-hidden="true">
+                                    <span class="sample-heading">RETROGRADE <span>01</span></span>
+                                    <span class="sample-body"><span class="sample-number">24.8<span>°</span></span><span class="sample-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></span>
+                                    <span class="sample-footer"><span>THERMAL MONITOR</span><span>●</span></span>
+                                </span>
+                                <span class="theme-name">{theme.name}<span class="theme-check" aria-hidden="true">{resolveTheme($configStore.appearance) === theme.id ? '✓' : '+'}</span></span>
+                                <span class="theme-subtitle">{theme.subtitle}</span>
+                                <span class="theme-description">{theme.description}</span>
+                            </button>
+                        {/each}
+                    </div>
+                    <div class="theme-help"><p>Applies immediately. Saved per printer and synced through Moonraker.</p><button type="button" on:click={() => configStore.update(config => ({...config,appearance:{...config.appearance,theme:DEFAULT_THEME}}))}>Reset theme</button></div>
                     <div class="section-title">TYPOGRAPHY</div>
                     <div class="font-settings">
                         <label for="heading-font">HEADING FONT</label>
@@ -1171,6 +1191,36 @@
 />
 
 <style>
+    .theme-picker { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+    .theme-option { min-width:0; text-align:left; background:var(--bg-dark); color:var(--retro-green); border:1px solid var(--border-light); padding:14px; cursor:pointer; font:inherit; display:flex; flex-direction:column; gap:6px; }
+    .theme-option:hover,.theme-option.selected { border-color:var(--theme-selected,var(--retro-orange)); }
+    .theme-option.selected { outline:1px solid var(--theme-selected,var(--retro-orange)); outline-offset:-4px; }
+    .theme-name { display:flex; justify-content:space-between; align-items:center; font-size:17px; font-weight:700; margin-top:8px; }
+    .theme-check { color:var(--theme-selected,var(--retro-orange)); }
+    .theme-subtitle { font-size:12px; color:var(--retro-orange); }
+    .theme-description { font:12px/1.6 system-ui,sans-serif; color:var(--theme-muted,#adb4ae); }
+    .theme-sample { display:block; width:100%; background:#101011; border:1px solid #555; color:var(--sample-accent); padding:10px; font:10px/1.2 ui-monospace,monospace; }
+    .sample-heading,.sample-footer { display:flex; justify-content:space-between; gap:8px; }
+    .sample-heading { padding-bottom:8px; border-bottom:1px solid var(--sample-accent); font-weight:700; letter-spacing:1px; }
+    .sample-body { display:flex; justify-content:space-between; align-items:center; gap:12px; padding:12px 0; }
+    .sample-number { font-size:34px; font-weight:700; letter-spacing:-1px; }
+    .sample-number>span { font-size:18px; }
+    .sample-bars { display:flex; gap:3px; height:28px; align-items:flex-end; }
+    .sample-bars i { display:block; width:6px; height:100%; background:var(--sample-signal); }
+    .sample-bars i:nth-child(2n) { height:70%; }.sample-bars i:nth-last-child(-n+2) { opacity:.25; height:40%; }
+    .sample-footer { font-size:8px; color:var(--sample-signal); }
+    [data-theme-option=retro] .theme-sample { border:3px ridge #666; background:repeating-linear-gradient(0deg,#001400 0px,#001400 1px,#050905 1px,#050905 3px); text-shadow:0 0 8px #00ff0070; }
+    [data-theme-option=eva-original] .theme-sample { border-color:var(--sample-accent); font-family:'Barlow Condensed','Arial Narrow',sans-serif; }
+    [data-theme-option=eva-original] .sample-heading { background:var(--sample-accent); color:#100c08; margin:-10px -10px 0; padding:6px 10px; }
+    [data-theme-option=eva-original] .sample-number { font-size:42px; line-height:1; }
+    [data-theme-option=eva-modern] .theme-sample { background:#202023; border-color:#45454b; font-family:system-ui,sans-serif; padding:12px; }
+    [data-theme-option=eva-modern] .sample-heading { border:0; letter-spacing:0; font-weight:500; color:#a4a4b0; }
+    [data-theme-option=eva-modern] .sample-number { letter-spacing:-2px; font-weight:500; }
+    .theme-help { display:flex; justify-content:space-between; align-items:center; gap:12px; margin:14px 0 28px; }
+    .theme-help p { font-size:12px; color:var(--theme-muted,#adb4ae); }
+    .theme-help button { flex-shrink:0; padding:8px; font:inherit; font-size:12px; color:var(--retro-orange); background:transparent; border:1px solid var(--border-light); cursor:pointer; }
+    @media(max-width:480px) { .theme-picker { grid-template-columns:minmax(0,1fr); } .theme-help { flex-wrap:wrap; } }
+
     .font-settings { margin-bottom:24px; }
     .font-settings>label { display:block; color:var(--retro-green); font-size:12px; margin-bottom:8px; }
     .font-choice { display:flex; gap:8px; }

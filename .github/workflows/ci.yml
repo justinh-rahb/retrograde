@@ -23,3 +23,9 @@ jobs:
       - run: npm run build
         env:
           APP_THEME: retro
+      - run: npm run build
+        env:
+          APP_THEME: eva-original
+      - run: npm run build
+        env:
+          APP_THEME: eva-modern

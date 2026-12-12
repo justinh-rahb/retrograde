@@ -1,4 +1,7 @@
 <script>
+    import InstrumentDigits from '../ui/InstrumentDigits.svelte';
+    import { usesInstruments } from '../../themes.js';
+    import { configStore } from '../../../stores/configStore.js';
     $: jobActive = ["printing","paused"].includes($machineState.printStatsState);
     import { tick } from 'svelte';
     import { motorEnableState } from '../../motion.js';
@@ -79,7 +82,7 @@
                         disabled={controlsLocked || !$machineState.homedAxes.includes(axis)}
                         aria-label={'Set ' + axis.toUpperCase() + ' absolute position'}
                         title={$machineState.homedAxes.includes(axis) ? 'Enter absolute position (mm)' : 'Home this axis to enter a position'}>
-                        {typeof pos[axis] === 'number' ? pos[axis].toFixed(axis === 'z' ? 3 : 2) : '—'}
+                        {#if usesInstruments($configStore.appearance)}<InstrumentDigits value={typeof pos[axis] === 'number' ? pos[axis].toFixed(axis === 'z' ? 3 : 2) : '—'}/>{:else}{typeof pos[axis] === 'number' ? pos[axis].toFixed(axis === 'z' ? 3 : 2) : '—'}{/if}
                     </button>
                 {/if}
             </div>

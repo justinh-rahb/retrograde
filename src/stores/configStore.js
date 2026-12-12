@@ -129,7 +129,8 @@ const migrateConfig = (config) => {
     return config;
 };
 
-// Printer settings and UX belong to each host; the registry and build theme are global.
+// Printer settings and UX (including appearance) belong to each host.
+// Legacy global.theme is retained in workspace exports but was never a runtime preference.
 const WORKSPACE_KEY = 'retro_cnc_workspace_v2';
 const buildDefaults = typeof __DEFAULT_CONFIG__ === 'undefined' ? {} : __DEFAULT_CONFIG__;
 const defaults = mergeConfig(DEFAULT_CONFIG, migrateConfig(buildDefaults));

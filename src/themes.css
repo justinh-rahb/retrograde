@@ -1,4 +1,4 @@
-/* Internal theme contract: semantic surfaces, accents and type; select at build time. */
+/* Runtime theme contract. APP_THEME selects the fallback for hosts without a preference. */
 :root { --heading-font:"Orbitron", monospace; --numeric-font: ui-monospace, 'SFMono-Regular', Consolas, monospace; --focus-ring: #9affb4; }
 input[type=number], .temp-current, .target-val, .value-display, .status-text, .info-value, .time-value { font-family:var(--numeric-font); font-variant-numeric:tabular-nums slashed-zero; }
 button:focus-visible,input:focus-visible,select:focus-visible,[tabindex]:focus-visible { outline:2px solid var(--focus-ring); outline-offset:3px; }

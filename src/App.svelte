@@ -1,6 +1,7 @@
 <script>
   import { onMount } from "svelte";
   import { headingFontFamily } from './lib/fonts.js';
+  import { resolveTheme } from './lib/themes.js';
   import Scanline from "./lib/components/ui/Scanline.svelte";
   import Header from "./lib/components/modules/Header.svelte";
   import ConnectionModal from "./lib/components/ui/ConnectionModal.svelte";
@@ -28,6 +29,7 @@
   import HistoryModal from './lib/components/ui/HistoryModal.svelte';
   import Dashboard from './lib/components/modules/Dashboard.svelte';
   import './themes.css';
+  import './themes/evangelion.css';
   let arrangingPanels = false;
   $: if ($workspaceStore.activeHostId) arrangingPanels = false;
   onMount(() => {
@@ -51,7 +53,7 @@
     });
     return () => { stopNavigation(); stopConfig(); disconnect(); };
   });
-  $: if (typeof document !== 'undefined') document.documentElement.dataset.theme = typeof __APP_THEME__ === 'undefined' ? 'flight' : __APP_THEME__;
+  $: if (typeof document !== 'undefined') document.documentElement.dataset.theme = resolveTheme($configStore.appearance);
   $: if (typeof document !== 'undefined') {
     const selected = $configStore.appearance?.headingFont || 'theme';
     document.documentElement.dataset.headingFont = selected;

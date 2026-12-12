@@ -1,0 +1,221 @@
+/* Evangelion-inspired instrumentation. These themes share the actual application
+   controls and status colours; ornament never pretends to be live telemetry. */
+:root[data-theme^=eva-] {
+  color-scheme:dark;
+  --retro-green:#84f2bf; --retro-green-dim:#347e60; --retro-green-hover:#bdffdc;
+  --retro-orange:#f6a24b; --retro-orange-dim:#986031;
+  --retro-red:#ff5148; --retro-red-dim:#963e39;
+  --bg-dark:#0d0b0b; --bg-panel:#100e0e; --bg-module:#141010;
+  --border-color:#62452c; --border-light:#98683d;
+  --theme-text:#f2e9db; --theme-muted:#bba58c; --theme-surface:#0b0909;
+  --theme-control:#211a14; --theme-selected:#f6a24b; --theme-selected-ink:#160c03;
+  --theme-heading:'Barlow Condensed','Arial Narrow',Impact,sans-serif;
+  --heading-font:var(--theme-heading); --focus-ring:#f6c785;
+  --sensor-bed:#8bbdf5; --sensor-extruder:#f6a24b; --sensor-monitor:#84f2bf;
+  --gauge-track:#34271d; --gauge-warning:#f6a24b; --chart-grid:#32281f; --chart-label:#bba58c;
+}
+:root[data-theme=eva-modern] {
+  --retro-green:#9ad4b4; --retro-green-dim:#4b7962; --retro-green-hover:#c6f4da;
+  --retro-orange:#e4c776; --retro-orange-dim:#9f894f;
+  --retro-red:#f17b70; --retro-red-dim:#92514a;
+  --bg-dark:#111113; --bg-panel:#171719; --bg-module:#202023;
+  --border-color:#39393f; --border-light:#5c5c65;
+  --theme-text:#ece9e4; --theme-muted:#b0aeb8; --theme-surface:#19191c;
+  --theme-control:#2b2b30; --theme-selected:#c1b7fa; --theme-selected-ink:#1a162d;
+  --theme-heading:system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+  --focus-ring:#c1b7fa; --sensor-bed:#b5b5f7; --sensor-extruder:#e4c776; --sensor-monitor:#9ad4b4;
+  --gauge-track:#35353b; --gauge-warning:#e4c776; --chart-grid:#35353b; --chart-label:#b0aeb8;
+}
+:root[data-theme^=eva-] body { background:var(--bg-dark); color:var(--theme-text); }
+:root[data-theme^=eva-] .machine-panel { max-width:1720px; padding:22px; background:var(--bg-panel); border:1px solid var(--border-color); border-radius:0; box-shadow:none; }
+:root[data-theme^=eva-] .panel-header { background:var(--theme-surface); border:1px solid var(--border-color); border-top:3px solid var(--retro-orange); padding:18px 20px; box-shadow:none; }
+:root[data-theme^=eva-] .machine-title { color:var(--retro-orange); font-family:var(--heading-font); font-size:34px; line-height:1.1; font-weight:700; letter-spacing:2px; text-shadow:none; }
+:root[data-theme^=eva-] .module { padding:16px; background:var(--bg-module); border:1px solid var(--border-color); box-shadow:none; position:relative; }
+:root[data-theme^=eva-] .module-header { position:relative; display:flex; align-items:center; gap:8px; font-family:var(--heading-font); font-size:19px; line-height:1.2; font-weight:700; letter-spacing:1.6px; color:var(--retro-orange); background:var(--theme-surface); border:1px solid var(--border-color); border-left:4px solid var(--retro-orange); padding:9px 12px; margin-bottom:18px; }
+:root[data-theme^=eva-] .module.collapsed .module-header { margin-bottom:0; }
+:root[data-theme^=eva-] .module-header::after { content:''; height:9px; width:34px; margin-left:auto; flex-shrink:0; background:repeating-linear-gradient(125deg,transparent 0 4px,var(--retro-orange) 4px 7px); opacity:.65; }
+:root[data-theme^=eva-] .disclosure { font-size:12px; }
+:root[data-theme^=eva-] :is(button,input,select,textarea) { border-radius:0; accent-color:var(--retro-orange); }
+:root[data-theme^=eva-] button { box-shadow:none; text-shadow:none; }
+:root[data-theme^=eva-] :is(.settings-btn,.power-btn) { background:var(--theme-control); border:1px solid var(--border-light); color:var(--theme-muted); }
+:root[data-theme^=eva-] :is(.settings-btn,.power-btn):hover:not(:disabled) { color:var(--retro-orange); border-color:var(--retro-orange); background:var(--theme-surface); }
+:root[data-theme^=eva-] .emergency-stop { background:var(--retro-red); color:#180b0a; border:2px solid var(--retro-red); font-family:var(--heading-font); font-weight:800; letter-spacing:1px; box-shadow:none; }
+:root[data-theme^=eva-] .emergency-stop:hover { background:var(--theme-surface); color:var(--retro-red); }
+:root[data-theme^=eva-] .control-button { background:var(--theme-control); border:1px solid var(--border-light); color:var(--theme-text); font-family:var(--heading-font); font-size:19px; font-weight:600; padding:14px; box-shadow:none; }
+:root[data-theme^=eva-] .control-button:hover:not(:disabled) { background:var(--theme-surface); border-color:var(--retro-orange); color:var(--retro-orange); }
+:root[data-theme^=eva-] .control-button:active:not(:disabled) { transform:translateY(1px); }
+:root[data-theme^=eva-] .control-button.home { color:var(--retro-orange); background:var(--theme-surface); border-color:var(--retro-orange-dim); }
+:root[data-theme^=eva-] .control-button.action { color:var(--retro-green); border-color:var(--retro-green-dim); background:var(--theme-surface); }
+:root[data-theme^=eva-] .control-button.danger { color:var(--retro-red); border-color:var(--retro-red-dim); background:var(--theme-surface); }
+:root[data-theme^=eva-] .control-button.indicator-on { color:var(--retro-green); background:color-mix(in srgb,var(--retro-green) 12%,var(--theme-surface)); border-color:var(--retro-green); }
+:root[data-theme^=eva-] .control-button.indicator-mixed { border-color:var(--retro-orange); }
+:root[data-theme^=eva-] .control-button:disabled { opacity:.45; filter:none; }
+:root[data-theme^=eva-] :is(.distance-button,.increment-button,.step-btn,.preset-btn,.icon-btn,.tune-btn,.cool-all-btn,.send-btn,.tab-btn,.workspace-export,.arrange-controls button,.dashboard-toolbar button) { background:var(--theme-control); border:1px solid var(--border-color); color:var(--theme-text); box-shadow:none; font-family:inherit; }
+:root[data-theme^=eva-] :is(.distance-button,.increment-button,.step-btn,.tab-btn).active { background:var(--theme-selected); border-color:var(--theme-selected); color:var(--theme-selected-ink); box-shadow:none; }
+:root[data-theme^=eva-] :is(.icon-btn.danger,.cool-all-btn) { color:var(--retro-red); border-color:var(--retro-red-dim); }
+:root[data-theme^=eva-] :is(.status-row,.info-section,.progress-section,.gauge-container,.segment-display,.temp-item,.z-offset-section,.tuning-item,.device-item,.panel-section,.macro-row,.camera-row,.preset-row) { background:var(--theme-surface); border-color:var(--border-color); border-width:1px; box-shadow:none; }
+:root[data-theme^=eva-] :is(.temp-current,.axis-value,.readout-value,.segment-value,.z-offset-value) { color:var(--retro-orange); font-family:var(--numeric-font); font-variant-numeric:tabular-nums; text-shadow:none; filter:none; }
+:root[data-theme^=eva-] .axis-value { font-size:34px; letter-spacing:1px; }
+:root[data-theme^=eva-] .temp-current { font-size:30px; }
+:root[data-theme^=eva-] .readout-value { font-size:34px; line-height:1.2; }
+:root[data-theme^=eva-] .segment-display { padding:18px 12px; }
+:root[data-theme^=eva-] :is(.gauge-label,.axis-label,.z-offset-label,.info-label,.led-label,.val-label,.readout-unit,.slider-label,.step-label,.limit-label,.temp-target.monitor,.device-label,.estimate-source,.extrusion-hint) { color:var(--theme-muted); text-shadow:none; }
+:root[data-theme^=eva-] :is(.gauge-label,.axis-label,.z-offset-label,.info-label,.limit-label) { font-family:var(--heading-font); font-size:13px; letter-spacing:1px; }
+:root[data-theme^=eva-] .status-text { font:700 27px/1.1 var(--heading-font); letter-spacing:2px; color:var(--retro-green); text-shadow:none; }
+:root[data-theme^=eva-] .gauge-svg { max-height:160px; }
+:root[data-theme^=eva-] .gauge-container { border-top:2px solid var(--retro-orange-dim); }
+:root[data-theme^=eva-] :is(.active-arc,.needle) { filter:none; }
+:root[data-theme^=eva-] .progress-bar { background:var(--retro-green); box-shadow:none; }
+:root[data-theme^=eva-] .progress-bar-container { background:var(--gauge-track); border:1px solid var(--border-color); height:14px; }
+:root[data-theme^=eva-] :is(.slider,input[type=range]) { background:var(--gauge-track); border-color:var(--border-light); box-shadow:none; }
+:root[data-theme^=eva-] input[type=range]::-webkit-slider-thumb { background:var(--retro-orange); border-color:var(--retro-orange-dim); box-shadow:none; }
+:root[data-theme^=eva-] input[type=range]::-moz-range-thumb { background:var(--retro-orange); border-color:var(--retro-orange-dim); box-shadow:none; }
+:root[data-theme^=eva-] :is(input:not([type=range]):not([type=checkbox]):not([type=radio]),select,textarea,.value-box) { background:var(--theme-surface); color:var(--theme-text); border-color:var(--border-light); }
+:root[data-theme^=eva-] :is(input,textarea)::placeholder { color:var(--theme-muted); opacity:.75; }
+:root[data-theme^=eva-] :is(.console-output,.console-input,.graph,.camera-container,.camera-wrapper) { background:var(--theme-surface); border-color:var(--border-color); box-shadow:none; }
+:root[data-theme^=eva-] :is(.modal-window,.confirm-dialog,.host-dialog,.history-dialog,.editor,.input-dialog) { background:var(--bg-module); border:1px solid var(--border-light); box-shadow:0 24px 80px #0009; color:var(--theme-text); }
+:root[data-theme^=eva-] :is(.modal-header,.confirm-header) { background:var(--theme-surface); color:var(--retro-orange); border-bottom:1px solid var(--border-color); font-family:var(--heading-font); letter-spacing:2px; box-shadow:none; }
+:root[data-theme^=eva-] :is(.section-title,.section-label) { color:var(--retro-orange); border-color:var(--border-color); font-family:var(--heading-font); font-size:16px; letter-spacing:1px; }
+:root[data-theme^=eva-] :is(.modal-content label,.font-settings p,.hint,.host-name small) { color:var(--theme-muted); }
+:root[data-theme^=eva-] .tabs { background:var(--theme-surface); border-color:var(--border-color); }
+:root[data-theme^=eva-] :is(.save-icon-btn,.connect-btn) { background:var(--retro-orange); border-color:var(--retro-orange); color:var(--theme-selected-ink); box-shadow:none; }
+:root[data-theme^=eva-] :is(.host-name,.host-row button,.history-dialog button,.editor button,.history-dialog td,.history-dialog th,.file-item,.file-list-header) { border-color:var(--border-color); }
+:root[data-theme^=eva-] :is(.host-name,.host-row button,.history-dialog button,.editor button) { background:var(--theme-control); color:var(--theme-text); }
+:root[data-theme^=eva-] .file-item.selected { background:color-mix(in srgb,var(--retro-orange) 13%,var(--theme-surface)); border-color:var(--retro-orange); }
+:root[data-theme^=eva-] .scanline:not(.contained) { display:none; }
+:root[data-theme^=eva-] :is(.afc-unit,.lane-card,.tool-row) { border-color:var(--border-color); background:var(--theme-surface); }
+
+/* Original: theatrical but legible, with the physicality of an amber command console. */
+:root[data-theme=eva-original] .machine-panel { border-top:0; padding-top:0; }
+:root[data-theme=eva-original] .panel-header { margin-inline:-22px; border-inline:0; border-top:6px solid var(--retro-orange); border-bottom:2px solid var(--retro-orange); padding-block:22px; }
+:root[data-theme=eva-original] .module { border-top:3px solid var(--retro-orange-dim); }
+:root[data-theme=eva-original] .module-header { margin:-16px -16px 18px; width:calc(100% + 32px); background:var(--retro-orange); color:#130c05; border:0; padding:8px 14px; }
+:root[data-theme=eva-original] .module-header::after { background:repeating-linear-gradient(125deg,transparent 0 4px,#130c05 4px 7px); opacity:1; }
+:root[data-theme=eva-original] :is(.axis-value,.temp-current,.readout-value,.segment-value) { font-family:'Barlow Condensed','Arial Narrow',Impact,sans-serif; font-weight:600; font-size:42px; line-height:1.1; }
+:root[data-theme=eva-original] .temp-current { font-size:38px; }
+:root[data-theme=eva-original] .status-row { border-left:5px solid var(--retro-green); }
+:root[data-theme=eva-original] .emergency-stop { background:repeating-linear-gradient(125deg,#ff5148 0 8px,#e5433b 8px 12px); }
+:root[data-theme=eva-original] .control-button { font-family:var(--heading-font); text-transform:uppercase; }
+:root[data-theme=eva-original] .gauge-label { align-self:stretch; text-align:left; padding-bottom:6px; border-bottom:1px solid var(--border-color); }
+:root[data-theme=eva-original] .status-panel .progress-bar { background:repeating-linear-gradient(115deg,var(--retro-green) 0 10px,var(--retro-green-dim) 10px 13px); }
+
+/* Modern: quieter hierarchy, broad matte surfaces, neutral text and lilac selection. */
+:root[data-theme=eva-modern] body { font-family:system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif; font-size:14px; }
+:root[data-theme=eva-modern] .machine-panel { background:transparent; border:0; padding:16px; }
+:root[data-theme=eva-modern] .panel-header { background:var(--bg-module); border:0; border-bottom:1px solid var(--border-color); padding:22px 24px; }
+:root[data-theme=eva-modern] .machine-title { color:var(--theme-text); font-size:27px; font-weight:600; letter-spacing:-1px; }
+:root[data-theme=eva-modern] .module { border:0; padding:22px; }
+:root[data-theme=eva-modern] .module-header { background:transparent; border:0; border-bottom:1px solid var(--border-color); padding:0 0 14px; margin-bottom:20px; color:var(--theme-text); font-size:13px; font-weight:600; letter-spacing:1.5px; }
+:root[data-theme=eva-modern] .module-header::after { width:6px; height:6px; background:var(--theme-selected); opacity:1; }
+:root[data-theme=eva-modern] .status-text { font-size:20px; letter-spacing:1px; }
+:root[data-theme=eva-modern] :is(.gauge-label,.axis-label,.info-label,.limit-label,.z-offset-label) { font-size:11px; letter-spacing:.5px; font-weight:500; }
+:root[data-theme=eva-modern] .gauge-container { border:0; padding:18px 12px; }
+:root[data-theme=eva-modern] .temp-item { border:0; padding:16px; }
+:root[data-theme=eva-modern] :is(.axis-value,.temp-current,.readout-value,.segment-value) { color:var(--theme-text); font-family:var(--numeric-font); font-weight:500; letter-spacing:-1.5px; }
+:root[data-theme=eva-modern] .control-button { font-family:inherit; font-size:16px; padding:14px; }
+:root[data-theme=eva-modern] .emergency-stop { font-family:inherit; font-weight:700; font-size:14px; }
+:root[data-theme=eva-modern] .modal-header { font-size:19px; letter-spacing:0; }
+:root[data-theme=eva-modern] .section-title { color:var(--theme-text); font-size:13px; letter-spacing:1px; }
+:root[data-theme=eva-modern] .active-arc.red-zone { animation:none; }
+
+@media(max-width:650px) {
+  :root[data-theme^=eva-] .machine-panel { padding:10px; }
+  :root[data-theme^=eva-] .panel-header { gap:14px; padding:14px; }
+  :root[data-theme=eva-original] .panel-header { margin-inline:-10px; }
+  :root[data-theme^=eva-] .module { padding:12px; }
+  :root[data-theme^=eva-] .machine-title { font-size:26px!important; }
+  :root[data-theme=eva-original] .module-header { margin:-12px -12px 16px; width:calc(100% + 24px); }
+  :root[data-theme^=eva-] .module-header { font-size:16px; }
+  :root[data-theme=eva-modern] .module-header { font-size:12px; }
+  :root[data-theme^=eva-] :is(.axis-value,.temp-current) { font-size:27px; }
+  :root[data-theme=eva-original] .axis-value { font-size:32px; }
+  :root[data-theme^=eva-] .control-button { padding:12px; font-size:16px; }
+}
+
+/* Graphic instruments share the same data in Original and Modern. */
+:root[data-theme^=eva-] .gauge-svg { display:none; }
+:root[data-theme^=eva-] .instrument-meter { display:block; width:100%; margin:8px 0; }
+:root[data-theme^=eva-] .gauge-readout { align-self:stretch; justify-content:flex-start; gap:8px; }
+:root[data-theme^=eva-] .readout-value { font-size:42px; line-height:1.2; }
+:root[data-theme^=eva-] .readout-unit { align-self:flex-end; padding-bottom:4px; }
+:root[data-theme^=eva-] .remaining-row { order:-1; flex-wrap:wrap; align-items:center; border-bottom:1px solid var(--border-color); padding:8px 0 18px; margin-bottom:8px; gap:12px; }
+:root[data-theme^=eva-] .remaining-row .info-label { color:var(--retro-orange); font-size:15px; }
+:root[data-theme^=eva-] .remaining-row .info-value { display:flex; align-items:center; gap:10px; margin-left:auto; min-width:0; max-width:100%; font-size:clamp(40px,4.4vw,76px); line-height:1; color:var(--retro-orange); }
+:root[data-theme^=eva-] .estimate-prefix { font:24px var(--numeric-font); color:var(--theme-muted); }
+:root[data-theme^=eva-] .instrument-unit { display:inline-block; font:14px var(--numeric-font); margin-left:8px; color:var(--theme-muted); vertical-align:bottom; }
+:root[data-theme^=eva-] .temp-current { display:flex; align-items:flex-end; font-size:48px; min-width:0; }
+:root[data-theme^=eva-] .thermal-scale { margin-top:10px; }
+:root[data-theme^=eva-] .instrument-legend { display:block; margin-left:auto; white-space:nowrap; font:18px/1.1 'Yu Mincho','Hiragino Mincho ProN',serif; letter-spacing:2px; }
+:root[data-theme^=eva-] .module-header::after { margin-left:10px; width:26px; }
+:root[data-theme^=eva-] .module-title-text { min-width:0; }
+:root[data-theme^=eva-] .axis-value { font-size:40px; width:100%; display:flex; justify-content:center; }
+:root[data-theme^=eva-] .led-display { background:var(--theme-surface); border:1px solid var(--border-color); box-shadow:none; }
+:root[data-theme^=eva-] .axis { min-width:0; }
+:root[data-theme^=eva-] .axis-label { text-align:left; border-bottom:1px solid var(--border-color); padding-bottom:8px; margin-bottom:12px; }
+:root[data-theme^=eva-] .status-row { position:relative; padding:18px; border:1px solid var(--retro-green-dim); border-left:6px solid var(--retro-green); gap:20px; }
+:root[data-theme^=eva-] .status-text { font-size:clamp(28px,4vw,56px); text-align:right; line-height:1; overflow-wrap:anywhere; }
+:root[data-theme^=eva-] .status-row[data-machine-status=error],:root[data-theme^=eva-] .status-row[data-machine-status=shutdown] { border-color:var(--retro-red); }
+:root[data-theme^=eva-] .status-row[data-machine-status=error] .status-text,:root[data-theme^=eva-] .status-row[data-machine-status=shutdown] .status-text { color:var(--retro-red); }
+:root[data-theme^=eva-] .theme-option { color:var(--theme-text); }
+:root[data-theme^=eva-] .confirm-actions { border-color:var(--border-color); background:var(--theme-surface); }
+:root[data-theme^=eva-] .confirm-actions .cancel-btn { background:var(--theme-control); border:1px solid var(--border-light); color:var(--theme-text); box-shadow:none; }
+:root[data-theme^=eva-] .confirm-actions .confirm-btn { background:var(--theme-control); border:1px solid var(--retro-orange); color:var(--retro-orange); box-shadow:none; }
+:root[data-theme^=eva-] button { font-family:var(--theme-heading); }
+:root[data-theme^=eva-] .confirm-body { color:var(--theme-text); font-family:inherit; }
+
+/* Original: outlined plates, mitred corners and warm segmented displays. */
+:root[data-theme=eva-original] .module { border:1px solid var(--border-color); border-top:1px solid var(--retro-orange); }
+:root[data-theme=eva-original] .module::before { content:''; position:absolute; top:-1px; right:-1px; width:22px; height:22px; border-top:3px solid var(--retro-orange); border-right:3px solid var(--retro-orange); pointer-events:none; }
+:root[data-theme=eva-original] .module-header { margin:-16px -16px 18px; padding:10px 14px; width:calc(100% + 32px); border-bottom:1px solid var(--border-color); border-left:0; color:var(--retro-orange); background:var(--theme-surface); font-size:18px; letter-spacing:1px; }
+:root[data-theme=eva-original] .module-header::after { background:repeating-linear-gradient(125deg,transparent 0 4px,var(--retro-orange) 4px 7px); }
+:root[data-theme=eva-original] .remaining-row { border:1px solid var(--retro-orange-dim); border-top:5px solid var(--retro-orange); padding:12px 10px 16px; margin-bottom:12px; }
+:root[data-theme=eva-original] .remaining-row .info-label { flex-basis:100%; letter-spacing:2px; }
+:root[data-theme=eva-original] .remaining-row .info-value { color:#ff6845; font-size:clamp(48px,5.7vw,100px); margin-left:0; }
+:root[data-theme=eva-original] .remaining-row .instrument-digits svg { transform:skewX(-4deg); transform-origin:center; }
+:root[data-theme=eva-original] .gauge-container { border:1px solid var(--border-color); border-top:3px solid var(--retro-orange); }
+:root[data-theme=eva-original] .readout-value { color:var(--retro-green); }
+:root[data-theme=eva-original] .temp-item { position:relative; }
+:root[data-theme=eva-original] .temp-header { border-bottom:1px solid var(--border-color); padding-bottom:8px; }
+:root[data-theme=eva-original] .temp-label { font-family:var(--theme-heading); font-size:16px; letter-spacing:2px; }
+:root[data-theme=eva-original] .status-text { font-family:var(--theme-heading); font-weight:800; letter-spacing:1px; }
+:root[data-theme=eva-original] .led-display { background-image:linear-gradient(var(--border-color) 1px,transparent 1px),linear-gradient(90deg,var(--border-color) 1px,transparent 1px); background-size:24px 24px; background-blend-mode:soft-light; }
+:root[data-theme=eva-original] .control-button { position:relative; clip-path:polygon(0 0,calc(100% - 7px) 0,100% 7px,100% 100%,7px 100%,0 calc(100% - 7px)); }
+/* Complete the two 7px chamfers with diagonal strokes. The original border
+   supplies their colour, including hover, homing and disabled states. */
+:root[data-theme=eva-original] .control-button::before,
+:root[data-theme=eva-original] .control-button::after {
+  content:''; position:absolute; width:10px; height:0;
+  border-top:1px solid; border-color:inherit;
+  transform:rotate(45deg); transform-origin:0 0; pointer-events:none;
+}
+:root[data-theme=eva-original] .control-button::before { top:-1px; right:-4px; }
+:root[data-theme=eva-original] .control-button::after { bottom:6px; left:-1px; }
+/* An inset focus ring stays visible inside the clipped silhouette. */
+:root[data-theme=eva-original] .control-button:focus-visible { outline-offset:-4px; }
+:root[data-theme=eva-original] .aspect-ratio-box::after { content:''; position:absolute; inset:12px; pointer-events:none; z-index:2; background:linear-gradient(var(--retro-orange),var(--retro-orange)) left top/24px 2px no-repeat,linear-gradient(var(--retro-orange),var(--retro-orange)) left top/2px 24px no-repeat,linear-gradient(var(--retro-orange),var(--retro-orange)) right bottom/24px 2px no-repeat,linear-gradient(var(--retro-orange),var(--retro-orange)) right bottom/2px 24px no-repeat; opacity:.8; }
+
+/* Modern keeps the same instrument geometry with lower visual gain. */
+:root[data-theme=eva-modern] .remaining-row { padding:12px 0 22px; }
+:root[data-theme=eva-modern] .remaining-row .info-label { flex-basis:100%; color:var(--theme-muted); font-size:11px; }
+:root[data-theme=eva-modern] .remaining-row .info-value { margin:0; color:#e79b78; font-size:clamp(42px,5vw,84px); }
+:root[data-theme=eva-modern] .instrument-legend { color:var(--theme-muted); font-size:16px; opacity:.75; }
+:root[data-theme=eva-modern] .module-header::after { width:22px; height:5px; background:repeating-linear-gradient(90deg,var(--theme-selected) 0 3px,transparent 3px 6px); }
+:root[data-theme=eva-modern] .temp-current { font-size:42px; }
+:root[data-theme=eva-modern] .status-text { font-size:clamp(26px,3vw,42px); font-weight:500; letter-spacing:0; }
+:root[data-theme=eva-modern] .status-row { border-width:0 0 0 3px; }
+:root[data-theme=eva-modern] .gauge-container { border-top:1px solid var(--border-color); }
+:root[data-theme=eva-modern] .readout-value { font-size:36px; }
+:root[data-theme=eva-modern] .thermal-scale { opacity:.8; }
+
+@media(max-width:650px) {
+  :root[data-theme^=eva-] .distance-select { flex-wrap:wrap; }
+  :root[data-theme^=eva-] .remaining-row .info-value { font-size:clamp(32px,10vw,60px); }
+  :root[data-theme^=eva-] .instrument-legend { font-size:14px; letter-spacing:0; }
+  :root[data-theme^=eva-] .module-header::after { display:none; }
+  :root[data-theme^=eva-] .axis-value { font-size:28px; }
+  :root[data-theme^=eva-] .temp-current { font-size:36px; }
+  :root[data-theme^=eva-] .readout-value { font-size:32px; }
+  :root[data-theme^=eva-] .status-row { padding:12px; gap:10px; }
+  :root[data-theme^=eva-] .status-text { font-size:27px; }
+  :root[data-theme=eva-original] .module-header { margin:-12px -12px 16px; width:calc(100% + 24px); }
+}

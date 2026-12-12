@@ -35,7 +35,7 @@
     </section>
     <section class="hero" aria-labelledby="hero-title">
       <div class="hero-copy">
-        <p class="eyebrow"><span class="signal" aria-hidden="true"></span> V2.1 · KLIPPER / MOONRAKER</p>
+        <p class="eyebrow"><span class="signal" aria-hidden="true"></span> V2.2 · KLIPPER / MOONRAKER</p>
         <h1 id="hero-title">A web interface<br><span>for Klipper.</span></h1>
         <p class="lead">Control your printer, monitor temperatures and cameras, manage files, and switch between Moonraker hosts.</p>
         <div class="hero-actions">
@@ -162,8 +162,8 @@ npm run build</code></pre></div>
         </article>
       </div>
       <div class="install-details">
-        <details><summary>Containers and build-time defaults</summary><p>Bundle a settings export for new hosts, or choose the original theme. Existing user preferences take precedence.</p><pre><code>docker build --build-arg DEFAULT_SETTINGS_FILE=printer-defaults.json -t retrograde .
-# Original v1 theme: add --build-arg APP_THEME=retro</code></pre><a href="guide.html#build-options">Build options ↗</a></details>
+        <details><summary>Containers and build-time defaults</summary><p>Bundle a settings export for new hosts, or set the fallback theme. All themes are selectable in Settings → Interface. Existing user preferences take precedence.</p><pre><code>docker build --build-arg DEFAULT_SETTINGS_FILE=printer-defaults.json -t retrograde .
+# Fallback theme: add --build-arg APP_THEME=retro (or flight, eva-original, eva-modern)</code></pre><a href="guide.html#build-options">Build options ↗</a></details>
         <details><summary>Updating or removing an installation</summary><p>Run the release installer again to update. It reuses installations under the former <code>retro-cnc-panel</code> name. To remove an installer-managed setup:</p><pre><code>curl -sSL https://justinh-rahb.github.io/retrograde/install.sh | bash -s -- --uninstall</code></pre></details>
       </div>
     </section>
