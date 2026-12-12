@@ -179,7 +179,19 @@
 :root[data-theme=eva-original] .temp-label { font-family:var(--theme-heading); font-size:16px; letter-spacing:2px; }
 :root[data-theme=eva-original] .status-text { font-family:var(--theme-heading); font-weight:800; letter-spacing:1px; }
 :root[data-theme=eva-original] .led-display { background-image:linear-gradient(var(--border-color) 1px,transparent 1px),linear-gradient(90deg,var(--border-color) 1px,transparent 1px); background-size:24px 24px; background-blend-mode:soft-light; }
-:root[data-theme=eva-original] .control-button { clip-path:polygon(0 0,calc(100% - 7px) 0,100% 7px,100% 100%,7px 100%,0 calc(100% - 7px)); }
+:root[data-theme=eva-original] .control-button { position:relative; clip-path:polygon(0 0,calc(100% - 7px) 0,100% 7px,100% 100%,7px 100%,0 calc(100% - 7px)); }
+/* Complete the two 7px chamfers with diagonal strokes. The original border
+   supplies their colour, including hover, homing and disabled states. */
+:root[data-theme=eva-original] .control-button::before,
+:root[data-theme=eva-original] .control-button::after {
+  content:''; position:absolute; width:10px; height:0;
+  border-top:1px solid; border-color:inherit;
+  transform:rotate(45deg); transform-origin:0 0; pointer-events:none;
+}
+:root[data-theme=eva-original] .control-button::before { top:-1px; right:-4px; }
+:root[data-theme=eva-original] .control-button::after { bottom:6px; left:-1px; }
+/* An inset focus ring stays visible inside the clipped silhouette. */
+:root[data-theme=eva-original] .control-button:focus-visible { outline-offset:-4px; }
 :root[data-theme=eva-original] .aspect-ratio-box::after { content:''; position:absolute; inset:12px; pointer-events:none; z-index:2; background:linear-gradient(var(--retro-orange),var(--retro-orange)) left top/24px 2px no-repeat,linear-gradient(var(--retro-orange),var(--retro-orange)) left top/2px 24px no-repeat,linear-gradient(var(--retro-orange),var(--retro-orange)) right bottom/24px 2px no-repeat,linear-gradient(var(--retro-orange),var(--retro-orange)) right bottom/2px 24px no-repeat; opacity:.8; }
 
 /* Modern keeps the same instrument geometry with lower visual gain. */
