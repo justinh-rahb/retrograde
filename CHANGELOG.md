@@ -7,12 +7,27 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.2.0] - 2026-12-12
+
 ### Added
 - Evangelion vector instrumentation: seven-segment time/temperature/position readouts, calibrated segmented meters, heater-target markers, bilingual panel legends and camera corner brackets.
 - Runtime theme picker in Settings → Interface with immediate previews, per-printer persistence, Moonraker sync and settings import/export. Retro and Flight remain available; `APP_THEME` now supplies the fallback when no theme preference is saved.
 - Evangelion Original: amber command panels, condensed headings, oversized remaining-time estimates and segmented speed/flow meters.
 - Evangelion Modern: matte charcoal surfaces, quiet typography, lilac selections and muted telemetry colours.
 - Shared theme colours for temperature sensors, chart grids and gauge warning zones. Heading-font overrides and per-camera scanlines continue to work independently.
+
+### Fixed
+- Complete the chamfered Evangelion Original button borders and keep keyboard focus visible inside their clipped outlines.
+- Keep both Evangelion themes within narrow phone layouts, including jog-step controls and long remaining-time values.
+
+### Documentation
+- Expand the website with live Qidi Q2C screenshots and a keyboard-navigable gallery, retaining the U1 AFC example in its own section.
+- Document runtime theme preferences, build defaults, vector instruments and theme extension points.
+
+### Upgrade notes
+- Existing printer preferences and settings exports remain compatible. Flight remains the default; each printer can select Retro, Flight, Evangelion Original or Evangelion Modern under Settings → Interface.
+- All four themes ship in the same release archive. No rebuild or reconnection is required to change themes, and existing heading-font overrides remain active.
+- Validation: 79 automated tests, builds with all four default themes, Chrome desktop and phone checks, and a frontend-only trial on Qidi. No printer configuration, movement, heating or service restarts are required.
 
 ## [2.1.0] - 2026-10-31
 
