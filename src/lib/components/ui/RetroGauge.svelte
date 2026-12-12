@@ -1,4 +1,8 @@
 <script>
+    import InstrumentDigits from './InstrumentDigits.svelte';
+    import InstrumentScale from './InstrumentScale.svelte';
+    import { configStore } from '../../../stores/configStore.js';
+    import { usesInstruments } from '../../themes.js';
     import { animate } from 'motion';
 
     const { value = 0, max = 100, redline = 80, label = "GAUGE", unit = "", hideGraphics = false } = $props();
@@ -113,7 +117,7 @@
         <path
             d={describeArc(centerX, centerY, radius, startAngle, endAngle)}
             fill="none"
-            stroke="#1a1a1a"
+            stroke="var(--gauge-track, #1a1a1a)"
             stroke-width={strokeWidth}
             stroke-linecap="round"
         />
@@ -132,7 +136,7 @@
         <path
             d={orangeArc}
             fill="none"
-            stroke="#ff8800"
+            stroke="var(--gauge-warning, #ff8800)"
             stroke-width={strokeWidth}
             stroke-linecap="round"
             opacity="0.6"
@@ -142,7 +146,7 @@
         <path
             d={redArc}
             fill="none"
-            stroke="#ff0000"
+            stroke="var(--retro-red)"
             stroke-width={strokeWidth}
             stroke-linecap="round"
             opacity="0.6"
@@ -152,7 +156,7 @@
         <path
             d={describeArc(centerX, centerY, radius, startAngle, needleAngle)}
             fill="none"
-            stroke={isRedZone ? '#ff0000' : isOrangeZone ? 'var(--retro-orange)' : 'var(--retro-green)'}
+            stroke={isRedZone ? 'var(--retro-red)' : isOrangeZone ? 'var(--retro-orange)' : 'var(--retro-green)'}
             stroke-width={strokeWidth}
             stroke-linecap="round"
             class="active-arc"
@@ -166,7 +170,7 @@
             y1={centerY}
             x2={needleEndX}
             y2={needleEndY}
-            stroke={isRedZone ? '#ff0000' : isOrangeZone ? 'var(--retro-orange)' : 'var(--retro-green)'}
+            stroke={isRedZone ? 'var(--retro-red)' : isOrangeZone ? 'var(--retro-orange)' : 'var(--retro-green)'}
             stroke-width="3"
             stroke-linecap="round"
             class="needle"
@@ -177,13 +181,18 @@
             cx={centerX}
             cy={centerY}
             r="5"
-            fill={isRedZone ? '#ff0000' : isOrangeZone ? 'var(--retro-orange)' : 'var(--retro-green)'}
+            fill={isRedZone ? 'var(--retro-red)' : isOrangeZone ? 'var(--retro-orange)' : 'var(--retro-green)'}
         />
     </svg>
     {/if}
 
+    {#if !hideGraphics}
+        {#if usesInstruments($configStore.appearance)}
+            <div class="instrument-meter"><InstrumentScale {value} {max} {redline} critical={max * .9}/></div>
+        {/if}
+    {/if}
     <div class="gauge-readout" class:numbers-only={hideGraphics}>
-        <span class="readout-value">{displayValue}</span>
+        <span class="readout-value">{#if usesInstruments($configStore.appearance)}<InstrumentDigits value={displayValue}/>{:else}{displayValue}{/if}</span>
         {#if unit}
             <span class="readout-unit">{unit}</span>
         {/if}
@@ -191,6 +200,7 @@
 </div>
 
 <style>
+    .instrument-meter { display:none; }
     .gauge-container {
         display: flex;
         flex-direction: column;

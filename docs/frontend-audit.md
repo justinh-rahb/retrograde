@@ -33,7 +33,7 @@ The implementation targets dependable everyday printer control and job workflows
 
 Printer settings and UX preferences (macros, cameras, presets, dashboard layouts by viewport, temperature graphs, console, gauge settings and increments) live under `retro_cnc_panel.settings`. The value carries a schema version. Neither Mainsail nor Fluidd namespaces are modified.
 
-The browser retains its host list, transport addresses, active-host selection and cached configurations. This follows Fluidd's separation; Mainsail additionally supports a server-stored host list. Connection addresses are excluded from the shared settings document. Theme selection is an internal build setting, not an exposed preference.
+The browser retains its host list, transport addresses, active-host selection and cached configurations. This follows Fluidd's separation; Mainsail additionally supports a server-stored host list. Connection addresses are excluded from the shared settings document. Theme selection was originally an internal build setting. Runtime selection is now available in Settings → Interface; `appearance.theme` syncs per printer, and the build theme remains the fallback for older configurations.
 
 On connect and focus the client compares local, server and last-synchronized copies. Server settings initialize a new browser. Offline edits upload when the remote copy still matches the common ancestor. Divergent edits require an explicit choice. The database API has no compare-and-swap operation: two writes in exactly the same interval remain last-write-wins. Do not interpret the conflict check as a distributed transaction.
 

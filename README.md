@@ -1,6 +1,6 @@
 # Retrograde
 
-A web interface for Klipper and Moonraker with AFC filament management, printer controls, cameras, temperature graphs and file management. Built with Svelte; Flight v2 is the default theme.
+A web interface for Klipper and Moonraker with AFC filament management, printer controls, cameras, temperature graphs and file management. Built with Svelte; Flight v2 is the default theme. All four themes are selectable at runtime.
 
 [Read the docs](https://justinh-rahb.github.io/retrograde/guide.html) · [Install Retrograde](https://justinh-rahb.github.io/retrograde/#quick-install)
 
@@ -109,9 +109,15 @@ See [AFC panel details and validation limits](docs/afc.md).
 - **Power Lock Protection**: Respects `locked_while_printing` flag to prevent accidental power-off
 
 ### 🎨 Interface Themes
+Choose a theme at runtime under **Settings → Interface**. Changes apply immediately and sync per printer through Moonraker; exports include the selection.
+
 - **v2 Flight (default)**: Restrained technical panels, tabular numeric readouts, and a green/orange palette
-- **v1 Retro (optional)**: Original CRT styling, glowing displays, and tactile controls
-- **Camera Scanlines**: Optional per-camera overlay, available in either theme
+- **Evangelion Original**: Amber command panels, condensed typography, oversized remaining-time readouts and segmented speed/flow meters
+- **Evangelion Modern**: Matte charcoal panels, neutral typography, lilac selections and muted signal colours
+- **v1 Retro**: Original CRT styling, glowing displays, and tactile controls
+- **Camera Scanlines**: Optional per-camera overlay, available in every theme
+
+See [theme preferences and build defaults](docs/themes.md).
 
 ## Installation
 

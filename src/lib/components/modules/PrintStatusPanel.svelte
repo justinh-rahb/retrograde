@@ -1,4 +1,6 @@
 <script>
+    import InstrumentDigits from '../ui/InstrumentDigits.svelte';
+    import { usesInstruments } from '../../themes.js';
     import { onMount } from "svelte";
     import { estimatePrint } from "../../printEstimates.js";
     let now = Date.now();
@@ -172,7 +174,7 @@
     <div class="status-panel">
         {#if $machineState.stateMessage && (!$machineState.isReady || isError)}<p class="machine-error" role="alert">{$machineState.stateMessage}</p>{/if}
         <!-- Status Indicator Row -->
-        <div class="status-row">
+        <div class="status-row" data-machine-status={status.toLowerCase()}>
             <div class="status-leds">
                 <div class="led-group">
                     <Led color="green" on={greenOn} />
@@ -222,7 +224,7 @@
                     <span class="info-label">ELAPSED:</span>
                     <span class="info-value">{formatDuration(estimate.elapsed)}</span>
                 </div>
-                <div class="progress-row"><span class="info-label">REMAINING:</span><span class="info-value" title={estimate.source}>{estimate.remaining === null ? '—' : '~' + formatDuration(estimate.remaining)}</span></div>
+                <div class="progress-row remaining-row"><span class="info-label">REMAINING:</span><span class="info-value" title={estimate.source}>{#if usesInstruments($configStore.appearance)}<span class="estimate-prefix">{estimate.remaining === null ? '' : '~'}</span><InstrumentDigits value={estimate.remaining === null ? '—' : formatDuration(estimate.remaining)}/>{:else}{estimate.remaining === null ? '—' : '~' + formatDuration(estimate.remaining)}{/if}</span></div>
                 <div class="progress-row"><span class="info-label">FINISHES:</span><span class="info-value">{isPaused ? 'Paused' : estimate.completion ? '~' + new Date(estimate.completion).toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'}) : '—'}</span></div>
                 <div class="estimate-source">{estimate.source}</div>
                 {#if totalLayers > 0}
